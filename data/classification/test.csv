@@ -1,0 +1,19 @@
+text,label
+"There are two identical charges on my statement.",billing
+"Why did my monthly bill increase this month?",billing
+"I need a refund for a duplicate payment.",billing
+"Please change the card used for renewal.",billing
+"The promo discount is missing from my total.",billing
+"I want to cancel and receive a prorated refund.",billing
+"Uploading a CSV file causes the app to freeze.",technical
+"The dashboard shows a 502 error.",technical
+"Our API integration stopped returning results.",technical
+"The export download finishes but the file is empty.",technical
+"Push notifications arrive several hours late.",technical
+"The desktop app cannot connect to the server.",technical
+"I need to update the email tied to my login.",account
+"Please transfer workspace ownership to my colleague.",account
+"I cannot access my account after changing phones.",account
+"How do I remove an old teammate from the team?",account
+"I want to enable SSO for our organization.",account
+"Please delete the profile for a former employee.",account

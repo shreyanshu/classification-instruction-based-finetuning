@@ -1,0 +1,73 @@
+text,label
+"I was charged twice for my subscription this month.",billing
+"My invoice shows a higher amount than my plan price.",billing
+"How do I update the credit card on file?",billing
+"I need a refund for the annual plan I cancelled yesterday.",billing
+"Why was I billed after cancelling my subscription?",billing
+"The discount code was not applied to my invoice.",billing
+"Can I get a copy of last month's receipt?",billing
+"I want to switch to the monthly billing cycle.",billing
+"My payment failed but the money was deducted.",billing
+"Please cancel my plan and stop future charges.",billing
+"The tax on my invoice looks incorrect.",billing
+"I have been overcharged for additional seats.",billing
+"Where can I download my payment history?",billing
+"My free trial converted to paid without notice.",billing
+"I need to update my billing address.",billing
+"Why is there a charge from your company on my card?",billing
+"The refund has not appeared on my statement yet.",billing
+"Can I pay by bank transfer instead of card?",billing
+"I was promised a credit but my bill is unchanged.",billing
+"Please explain the setup fee on my first invoice.",billing
+"My subscription renewal charged the old price.",billing
+"I want to dispute a duplicate transaction.",billing
+"The coupon expired but I was still charged full price.",billing
+"How do I get a VAT invoice?",billing
+"The app crashes whenever I upload a file.",technical
+"I cannot log in, the page keeps loading.",technical
+"API requests return a 500 error.",technical
+"The dashboard is blank after I sign in.",technical
+"My integration stopped syncing data this morning.",technical
+"The mobile app freezes on the settings screen.",technical
+"I am getting an invalid token error from the API.",technical
+"Exports fail with a timeout error.",technical
+"The website is extremely slow today.",technical
+"Notifications are not being delivered.",technical
+"I cannot connect my Slack workspace.",technical
+"The file upload gets stuck at ninety percent.",technical
+"Charts are not loading in the analytics page.",technical
+"The search box returns no results.",technical
+"I keep getting logged out every few minutes.",technical
+"The desktop client will not start after the update.",technical
+"Webhooks are firing twice for the same event.",technical
+"The PDF report is corrupted when downloaded.",technical
+"I see a blank screen after clicking save.",technical
+"Our data import stopped with a parsing error.",technical
+"The app shows a network error on Wi-Fi.",technical
+"The timezone in reports is wrong.",technical
+"The password reset email link does not work.",technical
+"Two-factor authentication codes are rejected.",technical
+"I need to change the email address on my account.",account
+"Please delete my account and all associated data.",account
+"I want to add a teammate as an administrator.",account
+"How do I reset my password?",account
+"My account was locked after too many attempts.",account
+"Can you transfer ownership of our workspace?",account
+"I need to remove a former employee from the team.",account
+"Please update my display name.",account
+"I cannot change my profile picture.",account
+"How do I enable single sign-on for my team?",account
+"I want to merge two accounts.",account
+"The verification email never arrived.",account
+"Please change my username.",account
+"I need to close a secondary workspace.",account
+"How do I invite new members to my organization?",account
+"I lost access to my authenticator app.",account
+"Can I change the account owner?",account
+"My profile shows the wrong phone number.",account
+"I need to revoke access for a contractor.",account
+"How do I update notification preferences?",account
+"Please reactivate my deactivated account.",account
+"I want to switch my login to Google.",account
+"The account is registered under the wrong company name.",account
+"How do I leave a shared workspace?",account

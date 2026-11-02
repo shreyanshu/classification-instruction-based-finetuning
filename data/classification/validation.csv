@@ -1,0 +1,19 @@
+text,label
+"My card was declined even though it has funds.",billing
+"The annual price on my renewal is different from the website.",billing
+"Please send a receipt for the payment I made today.",billing
+"I was charged for a plan I never activated.",billing
+"Can I split the invoice across two credit cards?",billing
+"The billing contact needs to be changed.",billing
+"The login page returns an error after I enter my password.",technical
+"File sync is stuck and new changes are missing.",technical
+"The API is rejecting every request with a 403.",technical
+"The mobile app closes when I open a report.",technical
+"The calendar widget does not load any events.",technical
+"I get a server error when saving a new project.",technical
+"I want to change the owner of our organization.",account
+"How can I remove a member who has left the company?",account
+"I am not receiving the password reset email.",account
+"Please update the name on my profile.",account
+"Can I add another administrator to the workspace?",account
+"I need to unlink my Google login.",account

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finetuning-lab"
+version = "0.1.0"
+description = "Sample project comparing classification fine-tuning and instruction fine-tuning with Hugging Face Transformers."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4,<3",
+    "transformers>=4.51,<5",
+    "datasets>=4.0,<5",
+    "accelerate>=1.2,<2",
+    "scikit-learn>=1.5,<2",
+    "peft>=0.14,<1",
+    "safetensors>=0.4,<1",
+]
+
+[project.optional-dependencies]
+# Only needed for 4-bit QLoRA (NVIDIA GPU + CUDA).
+qlora = ["bitsandbytes>=0.45,<1"]
+dev = ["pytest>=8.0,<10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

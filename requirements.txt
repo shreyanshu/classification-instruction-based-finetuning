@@ -1,0 +1,5 @@
+# Installs the project, its runtime dependencies, and pytest.
+-e .[dev]
+
+# For 4-bit QLoRA on an NVIDIA GPU, also run:
+#   pip install -e ".[qlora]"
