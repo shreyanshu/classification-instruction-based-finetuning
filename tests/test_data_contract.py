@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
@@ -10,6 +11,7 @@ from finetune_lab.classification import (
     labels_from_rows,
     load_classification_splits,
 )
+from finetune_lab.domain import load_domain_splits, read_domain_jsonl
 from finetune_lab.instruction import (
     build_messages,
     build_user_content,
@@ -52,6 +54,37 @@ class ClassificationDataTests(unittest.TestCase):
                 label_to_id,
                 "test",
             )
+
+
+class DomainDataTests(unittest.TestCase):
+    def test_splits_have_expected_shape(self) -> None:
+        splits = load_domain_splits(
+            PROJECT_ROOT / "data" / "domain",
+            ("train", "validation", "test"),
+        )
+        self.assertEqual(len(splits["train"]), 40)
+        self.assertEqual(len(splits["validation"]), 10)
+        self.assertEqual(len(splits["test"]), 10)
+
+        all_text = " ".join(
+            row["text"] for rows in splits.values() for row in rows
+        )
+        self.assertIn("chargeback", all_text)
+        self.assertIn("foreclosure", all_text)
+        self.assertIn("KYC", all_text)
+        self.assertNotIn("[MASK]", all_text)
+
+        for rows in splits.values():
+            for row in rows:
+                self.assertTrue(row["text"])
+                self.assertNotEqual(row["source"], "unknown")
+
+    def test_empty_text_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "bad.jsonl"
+            path.write_text('{"source": "cards"}\n', encoding="utf-8")
+            with self.assertRaises(ValueError):
+                read_domain_jsonl(path)
 
 
 class InstructionDataTests(unittest.TestCase):

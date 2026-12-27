@@ -66,7 +66,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--gradient-accumulation-steps", type=int, default=8)
     parser.add_argument("--learning-rate", type=float, default=2e-4)
     parser.add_argument("--max-length", type=int, default=1024)
-    parser.add_argument("--lora-r", type=int, default=16)
+    parser.add_argument("--lora-r", type=int, default=64)
     parser.add_argument("--lora-alpha", type=int, default=32)
     parser.add_argument("--lora-dropout", type=float, default=0.05)
     parser.add_argument(
@@ -260,7 +260,16 @@ def main() -> None:
             use_gradient_checkpointing=True,
             gradient_checkpointing_kwargs={"use_reentrant": False},
         )
+    # model.print_trainable_parameters()
 
+    trainable_params = sum(
+        p.numel() for p in model.parameters() if p.requires_grad
+    )
+    total_params = sum(p.numel() for p in model.parameters())
+    print(
+        f"Trainable params: {trainable_params} | Total params: {total_params} |"
+        f" Trainable%: {100 * trainable_params / total_params:.4f}"
+    )
     lora_config = LoraConfig(
         r=args.lora_r,
         lora_alpha=args.lora_alpha,

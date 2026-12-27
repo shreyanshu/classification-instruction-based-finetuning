@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 from datasets import Dataset
-from sklearn.metrics import accuracy_score, f1_score
+from sklearn.metrics import accuracy_score, f1_score, confusion_matrix
 from transformers import (
     AutoModelForSequenceClassification,
     AutoTokenizer,
@@ -70,6 +70,7 @@ def build_datasets(
         split: encode_labels(split_rows, label_to_id, split)
         for split, split_rows in rows.items()
     }
+    print(encoded_splits)
 
     def tokenize(batch: dict[str, list]) -> dict[str, list]:
         return tokenizer(
@@ -87,7 +88,7 @@ def build_datasets(
             remove_columns=["text"],
         )
         datasets[split] = dataset
-
+    print(dataset)
     print(f"Labels: {id_to_label}")
     for split, dataset in datasets.items():
         print(f"{split:>10}: {len(dataset)} examples")
@@ -102,6 +103,7 @@ def compute_metrics(eval_prediction) -> dict[str, float]:
         "macro_f1": float(
             f1_score(references, predictions, average="macro", zero_division=0)
         ),
+        "confusion_matrix": confusion_matrix(references, predictions).tolist(),
     }
 
 
@@ -114,6 +116,7 @@ def main() -> None:
     datasets, labels, label_to_id = build_datasets(
         args.data_dir, tokenizer, args.max_length
     )
+    print(datasets.get("train")[0])
     id_to_label = {index: label for label, index in label_to_id.items()}
 
     model = AutoModelForSequenceClassification.from_pretrained(

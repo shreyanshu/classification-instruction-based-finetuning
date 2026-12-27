@@ -1,0 +1,10 @@
+{"text": "The cardholder disputed a duplicate fuel transaction and submitted the chargeback form along with the receipt. The bank credited a temporary refund while the merchant reviewed the claim.", "source": "cards"}
+{"text": "The borrower paid extra towards the home loan principal to reduce the tenure. The bank recalculated the EMI and issued an updated amortisation schedule.", "source": "loans"}
+{"text": "The bank sent a re-KYC reminder because the customer proof of address was more than two years old. The customer uploaded a recent utility bill through video KYC.", "source": "kyc"}
+{"text": "A UPI transfer showed as pending for two days because the beneficiary bank did not respond. The payer bank confirmed that the amount would be returned if the transfer was not completed.", "source": "payments"}
+{"text": "A dormant savings account was reactivated after the customer completed fresh KYC and submitted a written request at the branch. Debits were restored the next working day.", "source": "accounts"}
+{"text": "The customer closed a fixed deposit before maturity to meet a medical expense. The bank applied a premature withdrawal penalty and recalculated interest for the period the deposit was held.", "source": "deposits"}
+{"text": "The customer received an email claiming that the debit card would be blocked unless KYC was updated through a link. The bank confirmed that the email was a phishing attempt and asked the customer to report it.", "source": "fraud"}
+{"text": "An NEFT transfer was returned because the beneficiary account number and IFSC code did not match. The bank reversed the amount to the sender after the return cycle completed.", "source": "payments"}
+{"text": "The personal loan account showed a foreclosure charge in the statement after the borrower settled the outstanding principal early. The branch provided a no-dues certificate after the charge was paid.", "source": "loans"}
+{"text": "The credit card annual fee was reversed after the customer met the minimum annual spend threshold. The customer received a revised statement showing the fee and the matching credit.", "source": "cards"}

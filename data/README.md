@@ -1,8 +1,8 @@
 # Sample data
 
-Both datasets are deliberately small and synthetic. They exercise the training
-code end to end; they are not a benchmark and will not produce a generally
-useful model.
+All three datasets are deliberately small and synthetic. They exercise the
+training code end to end; they are not benchmarks and will not produce
+generally useful models.
 
 ## `classification/`
 
@@ -44,3 +44,28 @@ constraints. `input` may be omitted for tasks that do not need extra context.
 For a real project, replace these files with your own examples. A few hundred
 to a few thousand high-quality instructions is a more realistic starting point
 for Qwen.
+
+## `domain/`
+
+Unlabelled JSONL files with retail-banking text. Each line is one passage:
+
+```json
+{
+  "text": "A fixed deposit locks funds for a chosen tenure and pays a fixed interest rate.",
+  "source": "deposits"
+}
+```
+
+- `train.jsonl`: 40 passages
+- `validation.jsonl`: 10 passages used for checkpoint selection
+- `test.jsonl`: 10 held-out passages used for the final perplexity score
+
+`text` is required. `source` is optional metadata used for inspection. The same
+files feed both domain-adaptation examples:
+
+- the MLM example masks tokens and trains an encoder;
+- the generative example predicts the next token and trains a decoder.
+
+The corpus has no labels because both objectives learn from the text itself. Do
+not include `[MASK]` in the input; the MLM collator adds masking automatically,
+and the generative example treats `[MASK]` as ordinary text.

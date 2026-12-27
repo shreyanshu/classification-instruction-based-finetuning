@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "finetuning-lab"
 version = "0.1.0"
-description = "Sample project comparing classification fine-tuning and instruction fine-tuning with Hugging Face Transformers."
+description = "Sample project comparing classification, instruction, and domain-adaptive (MLM and generative) fine-tuning with Hugging Face Transformers."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
